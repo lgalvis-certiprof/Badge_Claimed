@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+/* Badge System Design System - Achievement focused colors and effects */
+
+@layer base {
+  :root {
+    /* Core backgrounds */
+    --background: 0 0% 97%;
+    --foreground: 0 0% 5%;
+
+    /* Cards and surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 5%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 5%;
+
+    /* Primary - Deep Blue #00509B */
+    --primary: 207 100% 30%;
+    --primary-foreground: 0 0% 98%;
+
+    /* Secondary - Darker blue variant */
+    --secondary: 207 100% 23%;
+    --secondary-foreground: 0 0% 98%;
+
+    /* Muted elements */
+    --muted: 0 0% 92%;
+    --muted-foreground: 0 0% 40%;
+
+    /* Accent - Steel tone */
+    --accent: 207 30% 92%;
+    --accent-foreground: 207 100% 30%;
+
+    /* Success/Achievement colors */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 98%;
+
+    /* Warning - Orange complement */
+    --warning: 38 90% 60%;
+    --warning-foreground: 0 0% 10%;
+
+    /* Locked badge color */
+    --locked: 0 0% 85%;
+    --locked-foreground: 0 0% 50%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders and inputs - using Ink tone */
+    --border: 207 30% 85%;
+    --input: 0 0% 97%;
+    --ring: 207 100% 30%;
+
+    /* Header and Sidebar colors (dark) */
+    --header-bg: 0 0% 8%;
+    --header-foreground: 0 0% 98%;
+    --sidebar-bg: 0 0% 8%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-accent-bg: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 98%;
+
+    --radius: 0.75rem;
+
+    /* Achievement gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(45, 93%, 58%) 0%, hsl(0, 0%, 0%) 100%);
+    --gradient-silver: linear-gradient(135deg, hsl(0, 0%, 75%) 0%, hsl(0, 0%, 0%) 100%);
+    --gradient-bronze: linear-gradient(135deg, hsl(25, 60%, 45%) 0%, hsl(0, 0%, 0%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(207, 100%, 30%) 0%, hsl(0, 0%, 0%) 100%);
+    --gradient-success: linear-gradient(135deg, hsl(142, 76%, 36%) 0%, hsl(0, 0%, 0%) 100%);
+    
+    /* Badge shine effect */
+    --badge-shine: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+    
+    /* Shadows */
+    --shadow-badge: 0 8px 32px -8px hsl(var(--primary) / 0.3);
+    --shadow-glow: 0 0 20px hsl(var(--accent) / 0.5);
+    --shadow-card: 0 4px 24px -6px hsl(0 0% 0% / 0.25);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 0 0% 8%;
+
+    --sidebar-foreground: 0 0% 98%;
+
+    --sidebar-primary: 207 100% 30%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 0 0% 15%;
+
+    --sidebar-accent-foreground: 0 0% 98%;
+
+    --sidebar-border: 207 71% 14%;
+
+    --sidebar-ring: 207 100% 30%;
+  }
+
+  .dark {
+    --background: 0 0% 97%;
+    --foreground: 0 0% 5%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 5%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 5%;
+
+    --primary: 207 100% 30%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 207 100% 23%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 92%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 207 30% 92%;
+    --accent-foreground: 207 100% 30%;
+
+    --destructive: 0 62.8% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 207 30% 85%;
+    --input: 0 0% 97%;
+    --ring: 207 100% 30%;
+    
+    /* Header and Sidebar colors (dark) */
+    --header-bg: 0 0% 8%;
+    --header-foreground: 0 0% 98%;
+    --sidebar-bg: 0 0% 8%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-accent-bg: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 0 0% 98%;
+    --sidebar-primary: 207 100% 30%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 207 71% 14%;
+    --sidebar-ring: 207 100% 30%;
+  }
+
+  /* Badge animations and effects */
+  .badge-shine {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .badge-shine::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--badge-shine);
+    transition: left 0.6s ease-in-out;
+  }
+
+  .badge-shine:hover::after {
+    left: 100%;
+  }
+
+  .badge-pulse {
+    animation: badge-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes badge-pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.7;
+    }
+  }
+
+  .badge-bounce-in {
+    animation: badge-bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  @keyframes badge-bounce-in {
+    0% {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    50% {
+      transform: scale(1.05);
+    }
+    70% {
+      transform: scale(0.9);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+}
